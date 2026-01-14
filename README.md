@@ -1,50 +1,71 @@
-# Welcome to your Expo app 👋
+# Lecheria App (BETA v1.0)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicacion movil para gestion y evaluacion de ganado lechero. Esta version se enfoca en autenticacion, perfiles y un panel principal con tarjetas de evaluacion. Algunas pantallas estan en fase inicial.
 
-## Get started
+## Estado actual
+- Autenticacion con correo y Google (Firebase Auth).
+- Perfil de usuario con edicion de nombre/rol y foto (Cloudinary).
+- Panel principal con tarjetas de evaluacion (salud, peso, genetica, inventario).
+- Clima actual con geolocalizacion (Open-Meteo).
+- Configuracion de tema, idioma y seccion "About".
+- Pantallas base para registros y sincronizacion (en construccion).
 
-1. Install dependencies
+## Stack
+- Expo + React Native + Expo Router
+- NativeWind + Tailwind
+- Firebase Auth + Firestore
+- Expo Auth Session (Google)
+- Expo Location + Open-Meteo
+- Expo Image Picker + Cloudinary
+- i18n (ES/EN)
 
+## Integraciones importantes (hasta el momento)
+- Firebase Auth y Firestore para autenticacion y perfiles.
+- Google OAuth via Expo Auth Session.
+- Cloudinary para subida de fotos de perfil.
+- Open-Meteo para clima actual sin API key.
+- Expo Location para permisos de ubicacion.
+
+## Instalacion
+1. Instalar dependencias:
    ```bash
    npm install
    ```
-
-2. Start the app
-
+2. Configurar variables de entorno:
+   ```bash
+   cp .env.example .env
+   ```
+3. Iniciar Expo:
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+Opcionales:
+- `npm run android`
+- `npm run ios`
+- `npm run web`
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Variables de entorno
+Revisa `.env.example`. Principales:
+- `EXPO_PUBLIC_FIREBASE_API_KEY` (requerida)
+- `EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN` (requerida)
+- `EXPO_PUBLIC_FIREBASE_PROJECT_ID` (requerida)
+- `EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET` (requerida)
+- `EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID` (requerida)
+- `EXPO_PUBLIC_FIREBASE_APP_ID` (requerida)
+- `EXPO_PUBLIC_FIREBASE_MEASUREMENT_ID` (opcional)
+- `EXPO_PUBLIC_AUTH_ACTION_URL` (requerida para emails de verificacion/reset)
+- `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` (opcional si no usas Google Sign-In)
+- `EXPO_PUBLIC_EXPO_PROJECT_FULL_NAME` (requerida para usar el proxy de Expo Go)
+- `EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME` (opcional, fotos de perfil)
+- `EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET` (opcional, fotos de perfil)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Developers
+- Juanpa Quesada - Lead Software Engineer
+- Rafael Molina - Senior Agronomy Engineer
+- Edwim Esquivel - Senior Forestal Engineer
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Publicacion en GitHub (sin datos sensibles)
+- No subir `.env` ni credenciales.
+- Las claves de Firebase se cargan via variables de entorno en `src/lib/firebase.ts`.
+- Mantener `node_modules`, `.expo` y builds fuera del repositorio (ya ignorados en `.gitignore`).
